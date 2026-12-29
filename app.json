@@ -1,0 +1,79 @@
+{
+  "name": "EGO Heroku Commander AI",
+  "description": "EGO HEROKU AI v5.0 \u2014 Real DevOps OS for Telegram: 1-Click Bot Hoster, 24x7 Auto-Heal Watchdog, GitHub Auto-Deploy CI/CD, Voice AI, Live Token Health Check, Global Multi-Account Finder & 1-Tap JSON Restore.",
+  "keywords": [
+    "telegram-bot",
+    "heroku",
+    "ego-networks",
+    "ai-devops",
+    "gemini",
+    "groq",
+    "bot-deployer"
+  ],
+  "stack": "heroku-24",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Your Telegram Bot Token from @BotFather",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Your Telegram User ID (multiple IDs separated by space)",
+      "required": true
+    },
+    "LOG_GROUP_ID": {
+      "description": "Optional: Telegram Log Group/Channel ID (e.g. -1001234567890) for startup & activity logs",
+      "required": false
+    },
+    "GEMINI_API_KEY": {
+      "description": "Optional: Google Gemini API Key for AI Commander, Crash Doctor & Repo Scanner",
+      "required": false
+    },
+    "GROQ_API_KEY": {
+      "description": "Optional: Groq API Key for fast fallback AI engine (openai/gpt-oss-120b)",
+      "required": false
+    },
+    "HEROKU_API_KEY": {
+      "description": "Optional: Your Heroku API Key (can also be added later inside the bot)",
+      "required": false
+    },
+    "GITHUB_TOKEN": {
+      "description": "Optional: GitHub Personal Access Token for deploying private repositories",
+      "required": false
+    },
+    "BOT_NAME": {
+      "description": "Custom display name for your bot dashboard",
+      "value": "EGO HEROKU AI",
+      "required": false
+    },
+    "START_PHOTO": {
+      "description": "Optional: Direct image URL for the /start banner (or set directly in Telegram via /setpic)",
+      "required": false
+    },
+    "UPDATES_URL": {
+      "description": "EGO NETWORKS updates/support channel URL",
+      "value": "https://t.me/EGOxNETWORKs",
+      "required": false
+    },
+    "DEVELOPER_URL": {
+      "description": "Developer profile URL",
+      "value": "https://t.me/EGOxCORE",
+      "required": false
+    },
+    "WATCHDOG_INTERVAL_SEC": {
+      "description": "Optional: Watchdog crash-guard poll interval in seconds (default 180).",
+      "value": "180",
+      "required": false
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  }
+}

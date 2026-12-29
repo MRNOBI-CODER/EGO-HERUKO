@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: heroku-commander-ai-pro
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 -m bot
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: LOG_GROUP_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HEROKU_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: BOT_NAME
+        value: HEROKU COMMANDER AI
