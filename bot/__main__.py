@@ -123,6 +123,12 @@ def main() -> None:
     v5_ops.register(application)
     deploy.register(application)
 
+    # Ensure an active event loop exists (fixes Python 3.14 RuntimeError in run_polling)
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        asyncio.set_event_loop(asyncio.new_event_loop())
+
     application.run_polling(drop_pending_updates=True)
 
 
