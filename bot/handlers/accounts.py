@@ -5,7 +5,7 @@ from telegram.constants import ParseMode
 from telegram.ext import CallbackQueryHandler, CommandHandler, ContextTypes
 
 from bot.handlers import auth_required, get_db, get_github_token, get_heroku_client, safe_edit_or_reply
-from bot.heroku_api import HerokuAPIError, HerokuClient
+from bot.heroku_api import HerokuAPIError, HerokuClient, clean_heroku_api_key
 from bot.ui import h, mask_secret, sc
 
 
@@ -142,6 +142,7 @@ async def process_add_account_input(update: Update, context: ContextTypes.DEFAUL
     else:
         label, api_key = "", raw_text.strip()
 
+    api_key = clean_heroku_api_key(api_key)
     if not api_key:
         await update.effective_chat.send_message("⚠️ Empty API key. Try again or send /cancel.")
         return
@@ -152,8 +153,17 @@ async def process_add_account_input(update: Update, context: ContextTypes.DEFAUL
     try:
         info = await client.get_account()
     except HerokuAPIError as exc:
+        prefix = api_key[:8] if len(api_key) >= 8 else api_key
+        suffix = api_key[-4:] if len(api_key) >= 4 else ""
+        hint = ""
+        if api_key.lower().startswith("hrku-") and not api_key.startswith("HRKU-"):
+            hint = "\n💡 <i>Key lowercase me copy hui hai — CAPITAL HRKU-... bhejo.</i>"
+        elif api_key.startswith("HRKU-") and len(api_key) != 65:
+            hint = f"\n💡 <i>HRKU key 65 chars ki hoti hai (aapki {len(api_key)} chars ki hai — aadhi copy hui hai).</i>"
         await status_msg.edit_text(
-            f"❌ <b>Verification failed:</b> {h(exc.message)}\nSend a valid Heroku API key or /cancel.",
+            f"❌ <b>Verification failed:</b> {h(exc.message)}\n"
+            f"<code>len={len(api_key)} | {h(prefix)}...{h(suffix)} | HTTP {exc.status}</code>"
+            f"{hint}\n\nSend a valid Heroku API key or /cancel.",
             parse_mode=ParseMode.HTML,
         )
         return
